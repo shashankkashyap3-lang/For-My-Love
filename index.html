@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mera Sukoon ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Outfit:wght@300;500;700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #05000a;
+            color: #fff;
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .ambient-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #1e0035 0%, #05000a 100%);
+        }
+
+        #start-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #05000a; z-index: 100;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; padding: 30px;
+        }
+
+        .intro-text {
+            font-family: 'Dancing Script', cursive; font-size: 1.8rem;
+            line-height: 1.6; color: #ffebf0; margin-bottom: 40px;
+        }
+
+        .glass-card {
+            width: 92%; max-width: 450px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 51, 102, 0.2);
+            border-radius: 30px; padding: 40px 20px;
+            text-align: center; box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+            position: relative; max-height: 85vh; overflow-y: auto;
+        }
+
+        .level-tag {
+            font-size: 0.6rem; letter-spacing: 5px; color: #ff3366;
+            text-transform: uppercase; font-weight: 800; margin-bottom: 20px;
+        }
+
+        .lyric-msg {
+            font-family: 'Outfit', sans-serif; 
+            font-size: 1.3rem;
+            line-height: 1.6; 
+            color: #ffebf0;
+            margin-bottom: 20px;
+            white-space: pre-line;
+            text-align: center;
+        }
+
+        .cursive-font {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #ff3366;
+        }
+
+        .next-btn {
+            background: linear-gradient(45deg, #ff3366, #ff004c);
+            color: #fff; border: none; padding: 15px 40px;
+            border-radius: 100px; font-weight: 700; cursor: pointer;
+            margin-top: 20px; letter-spacing: 2px;
+        }
+
+        .heart-icon { font-size: 4rem; color: #ff3366; animation: heartbeat 1.2s infinite; cursor: pointer; margin: 20px auto; }
+        @keyframes heartbeat { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-bg"></div>
+
+    <div id="start-screen">
+        <div class="intro-text">
+            Mera har ek message sirf tumhare liye hai... <br><b>Meri Gudiya</b> ❤️
+        </div>
+        <button class="next-btn" onclick="startSurprise()">Magic Dekho ✨</button>
+    </div>
+
+    <div class="glass-card hidden" id="main-card">
+        <div class="level-tag" id="lvl-count">Message 1 / 17</div>
+        <div id="content-area"></div>
+        <button class="next-btn" id="next-trigger" onclick="goNext()">Agla Message... 📩</button>
+    </div>
+
+    <script>
+        let currentStep = 0;
+
+        const content = [
+            { t: "pata hu khud ko\nhar ghadi tere bina\ntanha, mujhe tham\nle mujhe rok le\nbhatka hu me\nbhatka tu hi mera\nmera mera<3 🌫️🤝❤️" }, 
+            { t: "Tumko paya hai toh jaise khoya hoon\nKehna chahoon bhi toh tumse kya kahoon\nkisi zabaan mein bhee vo lafz hee nahin\nki jinamein tum ho kya tumhein bataa sakun\nmain agar kahoon tum sa haseen\nkaenaat mein nahin hai kaheen\nTaarif ye bhi toh sach hai kuch bhi nahi 😍💎🌍" }, 
+            { t: "\"Main Tainu Samjhawan Ki\"\nMain Tainu Samjhawan Ki\nNa Tere Bina Lagda Jee\nTu Ki Jaane Pyar Mera... ❤️‍🔥🥺" }, 
+            { t: "Main Karoon Intezaar Tera\nTu Dil Tuiyon Jaan Meri 🫂🫀" }, 
+            { t: "Tum sochogi kyun itna\nMain tumse pyaar karoon\nTum samjhogi deewana\nMain bhi iqraar karoon... 🤔💖" }, 
+            { t: "Pal pal dil ke paas\ntum rehte ho 🧸🏠❤️" }, 
+            { t: "sajde kiye hain lakhon, lakhon duayein mangi\npaya hai maine phir tujhe... 🙏✨🎁" }, 
+            { t: "jane tu baatein saari\nkatti hain raatein saari\njalte diye se anbhujhe\nuth uth ke raaton ko bhi\nteri wafayein mangi, paya hai maine phir tujhe... 🕯️🌃🤝" }, 
+            { t: "tere bin jee nahi lagta tere bin jee nahi sakta\ntujhpe hai hare maine vaare do jahan qurbaan 🚫🌍💎" }, 
+            { t: "kaise bataun tujhe, kitna hai pyar ve\nrab dikhta hai tujhme o mere yaar ve\naaja mahi, aaja mahi aa soneya ve\naake ho aaja gal lag jaa... 😇🫂📈" }, 
+            { t: "Tu hi haqeeqat khwaab tu\ndariya tu hi pyaas tu\ntu hi dil ki bekarari\ntu sukun tu sukun\ntu humsafar tu humkadam tu humnava mera 👁️💭🌊" }, 
+            { t: "Tere aage ye duniya hai fiki si mere\nbin tu naa hogi kisi ki bhi ab ye zaahir\nsareyaam hai elaan hai 🌑🔒❤️" }, 
+            { t: "Tum Par Marta Hoon,\nMain Sach Kehta Hoon,\nMaangke... Dekhlo\nMujhse Jaan... 🗡️❤️💯" }, 
+            { t: "Je tu thodi ghabra ja\nMeri yaad Tanne aaja\nTu de diye awaaz re main aa\njaungaa\nTodu duniya ki reet re ke\nHaar re ke jeet\nManne chahiye teri preet\nM nibha jaungaa 💍🏃‍♂️🔥" }, 
+            { 
+                isSpecial: true,
+                title: "Baby Ka Scientific Law 🧪❤️",
+                text: "Meri Biwi jii ❤️ ek scientific law batau ❤️ apke Baby ka 1st law kehta ki apka apna Khayal na rakhna 🥺 mere dil ke liye directly proportional khatra hai 🥺❤️ jab ap thoda sa bhi sad hoti hain 🥺 toh yaha mere dimag ke sare circuit short ho jate hai 🥺❤️ toh isliye pls apne Baby ke scientific reason ke liye hi sahi per Hamesha muskurate rahiye or apna khayal rakha karo meri Babu ❤️🥺 warna mera pura system crash ho jayega 🥺💞 samjhe 🥺"
+            },
+            { 
+                isSpecial: true,
+                title: "Hota Agar Main Shayar Koi 🖋️✨",
+                text: "Hota agar main shayar koi,\nNazme likhta teri adaon pe...\nShayari karta teri aankhon pe,\nGhazalein likhta teri aahon pe...\n\nKayal hota teri chal ka,\nSadke jaata teri nigaahon pe...\nMar hi jaata tere husn par,\nToot kar girta teri baahon mein... 🫂"
+            },
+            { 
+                isSpecial: true,
+                title: "Ek Khaas Kahaani... 📖🖋️",
+                text: "Jab kabhi main tere baare mein kitaab likhunga, main tere honthon ko gulaab jaisa bataunga— 🌹 narm, laal, aur sabse thande mausam mein bhi khilte huye. ❄️\n\n Teri aankhein, main likhunga, wine jaisi hain, 🍷 gehri aur nashiili, aisi jo ek jhalak mein duniya bhula de. 😵‍💫\n\nMeri kitaab mein, tum koi aam nahi hogi. Tum pariyon ki rani hogi, chaandni ki saltanat ki malka, 👸🌙 jahan taare tumhare chalne par jhukenge, ⭐\n\nAur main? Main khud ko ek wafadaar saathi ki tarah likhunga, bina kisi shart ke mohabbat karne wala. 🛡️❤️\n\nIs baat se khush hokar ki duniya tumhari khoobsurati ko jaanti hai, bhale hi duniya mere pyaar ko kabhi na jaan paye. 🌏🤫\n\nLekin sirf mujhe pata hoga ki us kitaab ka har ek lafz mere dil se nikla hai. ❤️🌷"
+            }
+        ];
+
+        function startSurprise() {
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('main-card').classList.remove('hidden');
+            updateUI();
+        }
+
+        function goNext() {
+            if (currentStep < content.length - 1) {
+                currentStep++;
+                updateUI();
+            } else {
+                finalCelebrate();
+            }
+        }
+
+        function updateUI() {
+            const area = document.getElementById('content-area');
+            const trigger = document.getElementById('next-trigger');
+            const item = content[currentStep];
+            
+            document.getElementById('lvl-count').innerText = `Message ${currentStep + 1} / ${content.length}`;
+            document.getElementById('main-card').scrollTop = 0;
+
+            if (item.isSpecial) {
+                area.innerHTML = `
+                    <div class="cursive-font" style="margin-bottom:15px; font-size:1.5rem;">${item.title}</div>
+                    <div class="lyric-msg" style="font-size:1.1rem; text-align:left;">${item.text.replace(/\n/g, '<br>')}</div>
+                    <div class="heart-icon" onclick="goNext()">❤️</div>
+                `;
+                trigger.classList.add('hidden');
+            } else {
+                area.innerHTML = `<div class="lyric-msg">${item.t}</div>`;
+                trigger.classList.remove('hidden');
+            }
+        }
+
+        function finalCelebrate() {
+            const card = document.getElementById('main-card');
+            card.innerHTML = `
+                <h1 class="cursive-font" style="font-size:2.5rem;">Happy Advance Birthday! 🎂</h1>
+                <p style="margin-top:20px; line-height:1.8;">Meri Biwi, Meri Jaan... ❤️<br>10th May ka intezaar hai.<br>Main hamesha tumhare saath hoon.<br><br><b>I LOVE YOU INFINITE!</b> 💍💖</p>
+                <div class="heart-icon">💖</div>
+            `;
+            
+            setInterval(() => {
+                const drop = document.createElement('div');
+                drop.style.position = 'fixed';
+                drop.innerHTML = ['✨','❤️','🌸','🧸','💍'][Math.floor(Math.random()*5)];
+                drop.style.left = Math.random() * 100 + 'vw';
+                drop.style.top = '-20px';
+                drop.style.transition = 'transform 4s linear';
+                document.body.appendChild(drop);
+                setTimeout(() => { drop.style.transform = `translateY(110vh)`; }, 100);
+                setTimeout(() => drop.remove(), 4000);
+            }, 200);
+        }
+    </script>
+</body>
+</html>
